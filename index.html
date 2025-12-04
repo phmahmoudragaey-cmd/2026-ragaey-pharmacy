@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقويم Ragaey Calendar 2026 - صيدلية رجائي</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
+            text-align: center;
+            padding: 60px 20px;
+            color: #01579b;
+            position: relative;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: slideInDown 1s ease-out;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #4caf50;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        .cta-button:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        .share-btn {
+            background-color: #2196f3;
+            margin-left: 10px;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+        .share-btn:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+        .whatsapp-share-btn {
+            background-color: #25D366;
+            margin-left: 10px;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-share-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        .health-link {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        .health-link:hover {
+            background: #f57c00;
+            transform: translateX(-5px);
+        }
+        section {
+            padding: 50px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .about {
+            background-color: white;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+        .months {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .month-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInUp 0.8s ease-out forwards;
+        }
+        .month-card:nth-child(1) { animation-delay: 0.1s; }
+        .month-card:nth-child(2) { animation-delay: 0.2s; }
+        .month-card:nth-child(3) { animation-delay: 0.3s; }
+        .month-card:nth-child(4) { animation-delay: 0.4s; }
+        .month-card:nth-child(5) { animation-delay: 0.5s; }
+        .month-card:nth-child(6) { animation-delay: 0.6s; }
+        .month-card:nth-child(7) { animation-delay: 0.7s; }
+        .month-card:nth-child(8) { animation-delay: 0.8s; }
+        .month-card:nth-child(9) { animation-delay: 0.9s; }
+        .month-card:nth-child(10) { animation-delay: 1s; }
+        .month-card:nth-child(11) { animation-delay: 1.1s; }
+        .month-card:nth-child(12) { animation-delay: 1.2s; }
+        .month-card:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .month-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        .month-card:hover .month-image {
+            transform: scale(1.1);
+        }
+        .calendar-container {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            background: #f9f9f9;
+            border-radius: 5px;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .calendar-table th,
+        .calendar-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+        .calendar-table th {
+            background-color: #4caf50;
+            color: white;
+        }
+        .calendar-table td:hover {
+            background-color: #e8f5e8;
+        }
+        .calendar {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toggle-btn {
+            background: #01579b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        .toggle-btn:hover {
+            background: #0277bd;
+            transform: scale(1.05);
+        }
+        .full-calendar-btn {
+            background-color: #2196f3;
+            margin-top: 20px;
+        }
+        .full-calendar-btn:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+        .contact {
+            background: linear-gradient(to bottom, #e8f5e8, #c8e6c9);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+        .whatsapp-link {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .whatsapp-link:hover {
+            color: #128C7E;
+            text-decoration: underline;
+        }
+        footer {
+            background-color: #01579b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 1s ease-out;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .months {
+                grid-template-columns: 1fr;
+            }
+            .share-btn, .whatsapp-share-btn {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+        @media print {
+            .month-card .calendar { display: block !important; }
+            .toggle-btn, .share-btn, .whatsapp-share-btn { display: none; }
+            header, footer, .contact { display: none; }
+            .health-link { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🩺💙 صيدلية رجائي تتمنى لكم عامًا جديدًا بصحة أفضل</h1>
+            <p>ابدأ عامك الجديد مع تقويم 2026 التفاعلي من صيدلية رجائي — تقويم أنيق، عملي، ومليان طاقة إيجابية ونصائح طبية شهرية من فريقنا الصيدلاني.</p>
+            <p>✨ تصميم عصري – محتوى طبي مبسط – هدية مجانية لعملائنا.</p>
+            <button class="cta-button full-calendar-btn" onclick="toggleAllCalendars()">🗓️ احصل عليه الآن مجانًا! 📦 عرض التقويم التفاعلي الكامل</button>
+            <button class="cta-button share-btn" onclick="shareCalendar()">📤 شارك التقويم مع أصدقائك</button>
+            <button class="cta-button whatsapp-share-btn" onclick="shareViaWhatsApp()">📱 شارك عبر الواتساب</button>
+            <p><small>يمكنك طباعة الصفحة لحفظ التقويم كـ PDF (Ctrl+P)</small></p>
+        </div>
+    </header>
+
+    <section class="about">
+        <div class="container">
+            <h2>🧠 عن مشروع تقويم Ragaey Calendar 2026</h2>
+            <p>في عام 2026، قررنا نبدأ السنة بخطوة مختلفة. قدمنا تقويم تفاعلي يجمع بين جمال التصميم وأناقة التنظيم، مع معلومات صحية حقيقية تساعدك كل شهر تحافظ على صحتك ومزاجك.</p>
+            <p>كل صفحة من التقويم فيها:</p>
+            <ul>
+                <li>✅ صورة الشهر المرفق في الصور.</li>
+                <li>✅ تقويم الشهر كامل بالأيام والتواريخ.</li>
+                <li>✅ نصيحة صحية مختصرة تناسب كل فصل من السنة.</li>
+                <li>✅ إمكانية تحميل أو مشاركة الصفحة مباشرة.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="months">
+        <div class="container">
+            <h2>🗓️ تفاصيل محتوى التقويم الشهري</h2>
+            <div class="months-grid">
+                <!-- يناير -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="1">
+                    <div class="month-image" style="background-image: url('1.jpg');"></div>
+                    <h3>يناير</h3>
+                    <p>💡 برودة الطقس تزيد انقباض الأوعية، فاحرص على تدفئة الأطراف لتقليل ضغط الدم المفاجئ.
+زد شرب الماء لأن الشعور بالعطش يقل شتاءً بينما حاجة الجسم للترطيب ثابتة.
+.</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid0oHGrN1jcDgjGMBv5YaLnRM6ruE3KrGioeRFF3jcrJJ7m9RNo7Kvcx1Y7mk3jvXaPl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>يناير 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+                                    <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+                                    <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+                                    <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+                                    <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- فبراير -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="2">
+                    <div class="month-image" style="background-image: url('2.jpg');"></div>
+                    <h3>فبراير</h3>
+                    <p>💊 تقلّ ساعات الشمس فتنخفض مستويات فيتامين D، فاحصل على تعرض يومي قصير لأشعة الصباح.
+حافظ على مناعة قوية بتناول وجبات غنية بالخضروات الورقية والبروتين.
+.</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid09VY3RSKWw1UUXrX5iV9VaCtPtHnLjopbNYg2d9VRZEQUbz62HMbwphJ8wrJhU3Btl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>فبراير 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+                                    <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+                                    <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+                                    <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- مارس -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="3">
+                    <div class="month-image" style="background-image: url('3.jpg');"></div>
+                    <h3>مارس</h3>
+                    <p>🌷 بتذبذب درجات الحرارة يضعف المناعة، فانتبه للملابس المتدرجة حسب تغير الجو.
+يزداد انتشار الحساسية الموسمية، فابدأ وقاية مبكرة بمضادات الهيستامين عند اللزوم.
+.</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid02rfJdbLwoNT4jXiaoYkgVoZR9FvJXUwaLzomWZW56vA8ZTjd1LS8Qi8p1RdyG8cWMl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>مارس 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+                                    <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+                                    <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+                                    <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+                                    <tr><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- أبريل -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="4">
+                    <div class="month-image" style="background-image: url('4.jpg');"></div>
+                    <h3>أبريل</h3>
+                    <p>😎 يزداد انتشار الغبار وحبوب اللقاح، فاحرص على تهوية المنزل صباحًا وغسـل الوجه بعد الخروج.
+استخدم كمامة عند الخروج أيام العواصف الترابية لحماية الجهاز التنفسي.
+.</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid02fLd9MU5sFAo1PJxd3LiMzAKgLahvz3Ft4GTywnUanm2w9sP7TMJPmFwUXYMrRK2wl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>أبريل 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+                                    <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+                                    <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+                                    <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+                                    <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- مايو -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="5">
+                    <div class="month-image" style="background-image: url('5.jpg');"></div>
+                    <h3>مايو</h3>
+                    <p>🧴 ترتفع الحرارة تدريجيًا، فزد شرب الماء قبل الشعور بالعطش.
+قلّل المجهود البدني في أوقات الظهيرة لتجنّب الإجهاد الحراري..</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid02pnXnKVEGiRP1PEDK76QHWYzGiogjgha9cqYeFqFuC22HZrarTdcYkN22BviS1yzMl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>مايو 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+                                    <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+                                    <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+                                    <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+                                    <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- يونيو -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="6">
+                    <div class="month-image" style="background-image: url('6.jpg');"></div>
+                    <h3>يونيو</h3>
+                    <p>🍉 يزداد التعرّق، فاحرص على تعويض الأملاح الطبيعية من خلال خضروات طازجة كالخيار والخس.
+استخدم واقي الشمس يوميًا لحماية الجلد من الأشعة فوق البنفسجية المتزايدة..</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid02pteVkqVehjxQKxNUR7KXxHQNKX9WY3xh7cN7hbFogLKpwLkRe3SYfqYHb3sduy5ol/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>يونيو 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+                                    <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+                                    <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+                                    <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+                                    <tr><td>29</td><td>30</td><td></td><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- يوليو -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="7">
+                    <div class="month-image" style="background-image: url('7.jpg');"></div>
+                    <h3>يوليو</h3>
+                    <p>🧢 الحرارة والرطوبة قد ترفع خطر ضربات الشمس، فالتزم بالظل وتجنّب التعرض المباشر.
+ارتدِ ملابس قطنية خفيفة لتقليل تهيّج الجلد وتسهيل التعرّق..</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid0Q5axaGcTAt3RPRBtGTLjm5AePpfSYP8bxA2oatghHyXs6B7c4BQhkqSWFA7KM9xvl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>يوليو 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+                                    <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+                                    <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+                                    <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+                                    <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- أغسطس -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="8">
+                    <div class="month-image" style="background-image: url('8.jpg');"></div>
+                    <h3>أغسطس</h3>
+                    <p>😴 استمر في الترطيب المكثّف لأن ذروة الحر لا تزال قائمة.
+تجنّب الأطعمة العالية بالدهون قبل الخروج لأنها تزيد حرارة الجسم الداخلية..</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid02Fwaa4MPTAZZMEUQzooiY52QxC568KqbgVV4QPCHzKZuNcEF2uFxgLkkiAgVNxezRl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>أغسطس 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
+                                    <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+                                    <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+                                    <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+                                    <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+                                    <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- سبتمبر -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="9">
+                    <div class="month-image" style="background-image: url('9.jpg');"></div>
+                    <h3>سبتمبر</h3>
+                    <p>📚 يبدأ الجو بالاعتدال، فاستغل الفرصة للعودة للنشاط البدني تدريجيًا.
+راقب تغيرات المناخ الليلية لتفادي نزلات البرد المبكرة.
+.</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid0f33RdJ7R3jr1Kc8uucKB3YRBfSQQ1NrJ944rJAGRHP4agaUMFJ8xwrYH9uTAx3Vhl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>سبتمبر 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+                                    <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+                                    <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+                                    <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+                                    <tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- أكتوبر -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="10">
+                    <div class="month-image" style="background-image: url('10.jpg');"></div>
+                    <h3>أكتوبر</h3>
+                    <p>💉 يزداد انتشار العدوى التنفسية، فاحرص على غسل اليدين وتجنّب مشاركة المتعلقات الشخصية.
+فكّر في لقاح الإنفلونزا السنوي مع بداية الموسم.
+.</p>
+                    <a href="https://www.facebook.com/100063764844954/posts/pfbid02iiSLirKmp5tR29ZazBTt9neELDzsCHaBL9sD3B5EFRXmoCTbYQTNB6YtjijK8aQkl/" target="_blank" class="health-link">معلومات طبية إضافية 🩺</a>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>أكتوبر 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+                                    <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+                                    <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+                                    <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+                                    <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- نوفمبر -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="11">
+                    <div class="month-image" style="background-image: url('11.jpg');"></div>
+                    <h3>نوفمبر</h3>
+                    <p>💪 يشتد البرد ليلًا، فاحرص على تدفئة الصدر خاصة لمن يعاني من حساسية التنفس.
+زد تناول السوائل الدافئة للمساعدة على توسيع الشعب وتقوية المناعة.
+ .</p>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>نوفمبر 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+                                    <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+                                    <tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+                                    <tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td></tr>
+                                    <tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
+                                    <tr><td>30</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+                <!-- ديسمبر -->
+                <div class="month-card" onclick="toggleCalendar(this)" data-month="12">
+                    <div class="month-image" style="background-image: url('12.jpg');"></div>
+                    <h3>ديسمبر</h3>
+                    <p>🎄 يكثر الجفاف الجلدي في هذا الشهر، فاستخدم مرطّبًا يوميًا بعد الاستحمام.
+احرص على النوم الكافي لأن قلة النوم تزيد قابلية الجسم للعدوى في الشتاء..</p>
+                    <div class="calendar">
+                        <div class="calendar-container"><h4>ديسمبر 2026</h4>
+                            <table class="calendar-table">
+                                <thead>
+                                    <tr><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+                                    <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+                                    <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+                                    <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+                                    <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <button class="toggle-btn" onclick="event.stopPropagation(); toggleCalendar(this.parentElement);">إظهار التقويم</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <h2>📍 بيانات التواصل والزيارات</h2>
+            <p>👉 متوفر دلوقتي حصريًا في صيدليتنا:</p>
+            <p>📍 فيصل – شارع سليم اللبيني</p>
+            <p>📞 <a href="https://wa.me/201020400994" target="_blank" class="whatsapp-link">01020400994</a> – <a href="https://wa.me/201144255388" target="_blank" class="whatsapp-link">01144255388</a></p>
+            <p>📞 الطلب واتس آب أو فون</p>
+            <p>🛵 خدمة توصيل مجانية</p>
+            <p>💬 استشارات طبية مجانية</p>
+            <p>كما يوجد في الصيدلية 👇</p>
+            <ul>
+                <li>1️⃣ خدمة قياس الضغط 🔴</li>
+                <li>2️⃣ قياس السكر 🟠</li>
+                <li>3️⃣ قياس أنيميا الدم 🟢</li>
+                <li>4️⃣ قياس كوليسترول الدم 🔵</li>
+                <li>5️⃣ قياس أملاح النقرس 🟣</li>
+            </ul>
+            <p>معًا لحياة صحية أفضل 💚</p>
+            <p>🔗 تابع صفحتنا على فيسبوك: 👉 <a href="https://www.facebook.com/share/16wspKquSi/" target="_blank" style="color: #01579b;">صيدلية رجائي</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>🩵 كل شهر بداية جديدة 🌤️</p>
+            <p>خليك دايمًا معانا علشان صحتك أولويتنا</p>
+            <p>صيدلية رجائي – صحتك تبدأ من هنا.</p>
+        </div>
+    </footer>
+
+    <script>
+        let allCalendarsVisible = false;
+
+        function toggleCalendar(card) {
+            const calendar = card.querySelector('.calendar');
+            const btn = card.querySelector('.toggle-btn');
+            if (calendar.style.display === 'block') {
+                calendar.style.display = 'none';
+                btn.textContent = 'إظهار التقويم';
+            } else {
+                calendar.style.display = 'block';
+                btn.textContent = 'إخفاء التقويم';
+            }
+        }
+
+        function toggleAllCalendars() {
+            const calendars = document.querySelectorAll('.calendar');
+            const buttons = document.querySelectorAll('.toggle-btn');
+            allCalendarsVisible = !allCalendarsVisible;
+            calendars.forEach(calendar => {
+                calendar.style.display = allCalendarsVisible ? 'block' : 'none';
+            });
+            buttons.forEach(btn => {
+                btn.textContent = allCalendarsVisible ? 'إخفاء التقويم' : 'إظهار التقويم';
+            });
+            const fullBtn = document.querySelector('.full-calendar-btn');
+            fullBtn.textContent = allCalendarsVisible ? 'إخفاء التقويم الكامل' : 'عرض التقويم التفاعلي الكامل';
+        }
+
+        async function shareCalendar() {
+            const url = window.location.href;
+            const title = 'تقويم Ragaey Calendar 2026 - صيدلية رجائي';
+            const text = 'شارك هذا التقويم التفاعلي الرائع لعام 2026 مع نصائح صحية شهرية! 🩺🗓️';
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, text, url });
+                } catch (error) {
+                    console.log('خطأ في المشاركة المباشرة:', error);
+                    fallbackShare(title, text, url);
+                }
+            } else {
+                fallbackShare(title, text, url);
+            }
+        }
+
+        function shareViaWhatsApp() {
+            const url = window.location.href;
+            const text = `شارك هذا التقويم التفاعلي الرائع لعام 2026 مع نصائح صحية شهرية من صيدلية رجائي! 🩺🗓️ ${url}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function fallbackShare(title, text, url) {
+            const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`;
+            window.open(shareUrl, '_blank', 'width=600,height=400');
+        }
+    </script>
+</body>
+</html>
